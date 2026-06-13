@@ -178,7 +178,14 @@ class ChatbotUtils(object):
             spec = importlib.util.spec_from_file_location(module_name, file_path)
             module = importlib.util.module_from_spec(spec)
             sys.modules[module_name] = module
-            spec.loader.exec_module(module)
+            try:
+                spec.loader.exec_module(module)
+            except ImportError as ex:
+                # A chatbot may depend on a provider SDK that is not installed.
+                # Skip it rather than failing every other chatbot's load.
+                sys.modules.pop(module_name, None)
+                print(f'Warning: skipping chatbot "{module_name}" (import failed: {ex})')
+                continue
 
             # Only discover relevant subclassses
             subclasses = []

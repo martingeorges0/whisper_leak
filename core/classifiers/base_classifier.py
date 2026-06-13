@@ -55,13 +55,13 @@ class BaseClassifier(nn.Module):
         if self.norm:
             norm_filepath = filepath.replace('.pth', '_norm_params.json')
 
-            #with open(norm_filepath, 'w', encoding='utf-8') as f:
-            #    json.dump({
-            #        'normalization_params': self.norm,
-            #        'class_name': self.class_name,
-            #        'args': self.args,
-            #    }, f, indent=4)
-            
+            with open(norm_filepath, 'w', encoding='utf-8') as f:
+                json.dump({
+                    'normalization_params': self.norm,
+                    'class_name': self.class_name,
+                    'args': self.args,
+                }, f, indent=4)
+
             PrintUtils.print_extra(f'Normalization parameters saved to {os.path.basename(norm_filepath)}')
     
     @classmethod
@@ -99,7 +99,9 @@ class BaseClassifier(nn.Module):
         if class_name == "LightGBMClassifier":
             classifier = LightGBMClassifier.load(filepath)
         else:
-            classifier = ClassifierClass(norm=normalization_params, **args)
+            # Pass positionally: subclasses name this arg inconsistently
+            # ('norm' vs 'normalization_params'), but it is always first.
+            classifier = ClassifierClass(normalization_params, **args)
             classifier.to(device)
             classifier.load_state_dict(torch.load(filepath, map_location=device))
             classifier.eval()

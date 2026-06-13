@@ -1,6 +1,8 @@
 import bisect
 import pandas as pd
 import torch
+# Single-threaded torch avoids the libiomp5 OpenMP barrier segfault on macOS/Intel.
+torch.set_num_threads(1)
 from core.utils import PrintUtils
 
 import ast

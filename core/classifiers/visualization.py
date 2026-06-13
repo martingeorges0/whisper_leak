@@ -1,4 +1,9 @@
 import os
+import matplotlib
+# Force a non-interactive backend before importing pyplot. On macOS the default
+# 'macosx' backend loads native Cocoa libraries that can segfault under dyld in
+# headless/CLI runs; 'Agg' renders to file with no GUI dependency.
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np

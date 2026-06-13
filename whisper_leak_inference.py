@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+import os
+# Prevent the duplicate-OpenMP-runtime segfault on macOS/Intel: torch ships its
+# own libiomp5 while numpy/MKL may load a second OpenMP runtime into the same
+# process, colliding at a thread barrier during conv. Allow the duplicate and
+# pin threads. Must run before numpy/torch/pandas are imported.
+os.environ.setdefault('KMP_DUPLICATE_LIB_OK', 'TRUE')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
 import argparse
 import json
 import os

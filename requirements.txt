@@ -1,5 +1,5 @@
 colorama
-numpy
+numpy<2  # torch 2.2.x is built against NumPy 1.x; numpy>=2 crashes tensor.numpy()
 openai
 protobuf
 psutil

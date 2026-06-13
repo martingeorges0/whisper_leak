@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 class ClaudeHaiku(ChatbotBase):
     """
-        Claude 3.5 Haiku chatbot (direct Anthropic API).
+        Claude Haiku 4.5 chatbot (direct Anthropic API).
     """
 
     def __init__(self, remote_tls_port=443):
@@ -35,7 +35,7 @@ class ClaudeHaiku(ChatbotBase):
         )
 
         # Store the model name
-        self._model = 'claude-3-5-haiku-20241022'
+        self._model = 'claude-haiku-4-5-20251001'
 
     def send_prompt(self, prompt, temperature):
         """
@@ -79,7 +79,7 @@ class ClaudeHaiku(ChatbotBase):
         """
 
         # Return common name
-        return 'claude-3.5-haiku'
+        return 'claude-haiku-4.5'
 
     def match_tls_server_name(self, server_name):
         """
